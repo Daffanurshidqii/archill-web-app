@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% set active_page = 'dashboard' %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="page active" id="page-dashboard">
+
+    <div class="page-header">
+        <div>
+            <div class="page-title">Dashboard</div>
+            <div class="page-subtitle">Ringkasan arsip</div>
+        </div>
+        <a href="{{ url_for('input_page') }}" class="btn btn-primary">
+            <i class="ti ti-plus"></i> Upload Arsip
+        </a>
+    </div>
+
+    <!-- 4 Kartu Statistik -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon" style="background:var(--accent-light); color:var(--accent)"><i class="ti ti-files"></i></div>
+            <div class="stat-value" id="stat-total-arsip">1.284</div>
+            <div class="stat-label">Total Arsip</div>
+            <div class="stat-change" style="color:var(--success)"><i class="ti ti-trending-up" style="font-size:12px"></i> +47 bulan ini</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background:var(--success-bg); color:var(--success)"><i class="ti ti-calendar-plus"></i></div>
+            <div class="stat-value" id="stat-arsip-bulan-ini">47</div>
+            <div class="stat-label">Arsip Bulan Ini</div>
+            <div class="stat-change" style="color:var(--success)"><i class="ti ti-trending-up" style="font-size:12px"></i> +14% vs bulan lalu</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background:var(--warn-bg); color:var(--warn)"><i class="ti ti-alert-triangle"></i></div>
+            <div class="stat-value" id="stat-mendekati-retensi" style="color:var(--warn)">12</div>
+            <div class="stat-label">Mendekati Retensi</div>
+            <div class="stat-change" id="stat-kritis-info" style="color:var(--danger)">3 kadaluarsa &lt;7 hari</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background:#EDE9FE; color:#6D28D9"><i class="ti ti-star"></i></div>
+            <div class="stat-value" id="stat-baru-hari-ini">5</div>
+            <div class="stat-label">Baru Hari Ini</div>
+            <div class="stat-change" style="color:var(--text-muted)">Terakhir 14.32 WIB</div>
+        </div>
+    </div>
+
+    <!-- Baris Grafik & Distribusi -->
+    <div class="two-col-grid mb-20">
+
+        <div class="card">
+            <div class="section-title">Tren Upload Arsip (6 Bulan)</div>
+            <div class="chart-bars" id="chart-tren-upload"></div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Distribusi Kategori</div>
+            <div class="dist-list" id="dist-list"></div>
+        </div>
+    </div>
+
+    <!-- Baris Notifikasi & Log Aktivitas -->
+    <div class="two-col-grid">
+
+
+        <div class="card">
+            <div class="section-title">Aktivitas Terbaru</div>
+            <div class="log-list" id="log-list"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-header-row">
+                <div class="section-title" style="margin:0">Notifikasi </div>
+                <a href="{{ url_for('retention_page') }}" class="btn btn-sm btn-secondary">Lihat Semua</a>
+            </div>
+            <div class="notif-list" id="notif-list"></div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

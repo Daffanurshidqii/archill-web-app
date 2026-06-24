@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% set active_page = 'retention' %}
+
+{% block page_title %}Retensi{% endblock %}
+
+{% block content %}
+
+<div class="page" id="page-retention">
+    <div class="page-header">
+        <div>
+            <div class="page-title">Manajemen Retensi Arsip</div>
+            <div class="page-subtitle">Pantau masa simpan dan jadwal pemusnahan dokumen</div>
+        </div>
+    </div>
+
+    <!-- Filter status retensi -->
+    <div class="filter-row">
+        <div class="filter-chip active" onclick="setRetFilter(this, 'semua')">Semua</div>
+        <div class="filter-chip" onclick="setRetFilter(this, 'kritis')">🔴 Kritis (&lt;7 hari)</div>
+        <div class="filter-chip" onclick="setRetFilter(this, 'segera')">🟡 Segera (7–30 hari)</div>
+        <div class="filter-chip" onclick="setRetFilter(this, 'aman')">🟢 Aman</div>
+    </div>
+
+    <!-- Daftar arsip retensi (diisi oleh JavaScript) -->
+    <div class="retention-list" id="retention-list"></div>
+</div>
+
+<!-- Modal Konfirmasi Pemusnahan -->
+<div class="modal-overlay" id="modal-musnahkan">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">Konfirmasi Pemusnahan</div>
+            <i class="ti ti-x modal-close" onclick="closeModal('modal-musnahkan')"></i>
+        </div>
+        <div class="modal-body">
+            <p>Apakah Anda yakin ingin memusnahkan arsip <strong id="musnahkan-id">—</strong>?</p>
+            <p style="color:var(--danger); font-size:13px; margin-top:8px">
+                Tindakan ini tidak dapat dibatalkan dan akan tercatat dalam log sistem.
+            </p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeModal('modal-musnahkan')">Batal</button>
+            <button class="btn btn-danger" onclick="konfirmasiMusnah()">
+                <i class="ti ti-trash"></i> Musnahkan
+            </button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/retention.js') }}"></script>
+{% endblock %}

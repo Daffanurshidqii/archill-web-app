@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% set active_page = 'input' %}
+
+{% block page_title %}Input Arsip{% endblock %}
+
+{% block content %}
+
+<div class="page" id="page-input">
+
+    <div class="page-header">
+        <div>
+            <div class="page-title">Input Arsip Baru</div>
+            <div class="page-subtitle">Upload dan isi data dokumen yang akan diarsipkan</div>
+        </div>
+    </div>
+
+    <div class="input-layout">
+
+        <!-- Kolom kiri: Form utama -->
+        <div class="card">
+
+            <!-- Area drag & drop / upload file -->
+            <div class="upload-area" id="drop-zone"
+                onclick="document.getElementById('file-input').click()"
+                ondragover="onDragOver(event)"
+                ondragleave="onDragLeave(event)"
+                ondrop="onDrop(event)">
+                <div class="upload-icon"><i class="ti ti-cloud-upload"></i></div>
+                <div class="upload-title">Drag & drop file ke sini</div>
+                <div class="upload-sub">Format: PDF, JPG, PNG, DOCX — Maks. 20 MB</div>
+                <label class="upload-btn-label"><i class="ti ti-folder-open"></i> Pilih File</label>
+                <input type="file" id="file-input" style="display:none"
+                    accept=".pdf,.jpg,.jpeg,.png,.docx"
+                    onchange="onFileSelect(event)" />
+            </div>
+
+            <!-- Preview nama file setelah dipilih (awalnya tersembunyi) -->
+            <div id="file-preview-wrap" style="display:none">
+                <div class="file-preview">
+                    <div class="file-preview-icon"><i class="ti ti-file-text" id="fp-icon"></i></div>
+                    <div>
+                        <div class="file-preview-name" id="fp-name">—</div>
+                        <div class="file-preview-size" id="fp-size">—</div>
+                    </div>
+                    <i class="ti ti-x file-preview-remove" onclick="removeFile()"></i>
+                </div>
+            </div>
+
+            <!-- Judul Arsip -->
+            <div class="form-group">
+                <label class="form-label">Judul Arsip <span class="required">*</span></label>
+                <input type="text" class="form-control" id="inp-judul"
+                    placeholder="Contoh: Resep Dokter - Pasien Budi Santoso" />
+            </div>
+
+            <!-- Baris 1: Kategori & Jenis Arsip -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Kategori Arsip <span class="required">*</span></label>
+                    <select class="form-control form-select" id="inp-kategori" onchange="autoNomor()">
+                        <option value="">— Pilih Kategori —</option>
+                        <option>Resep Dokter</option>
+                        <option>Faktur Pembelian</option>
+                        <option>Laporan Keuangan</option>
+                        <option>Stok &amp; Inventori</option>
+                        <option>Dokumen Izin</option>
+                        <option>Data Pelanggan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Jenis Arsip <span class="required">*</span></label>
+                    <select class="form-control form-select" id="inp-jenis">
+                        <option value="">— Pilih Jenis —</option>
+                        <option value="masuk">📥 Arsip Masuk</option>
+                        <option value="keluar">📤 Arsip Keluar</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Baris 2: Tanggal & Nomor Arsip -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Tanggal Upload <span class="required">*</span></label>
+                    <input type="date" class="form-control" id="inp-tanggal" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        Nomor Arsip
+                        <span style="font-weight:400; color:var(--text-muted)">(otomatis)</span>
+                    </label>
+                    <input type="text" class="form-control" id="inp-nomor" disabled style="font-family:monospace" />
+                </div>
+            </div>
+
+            <!-- Baris 3: Pembuat & Periode Retensi -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Nama Pembuat / Pengirim <span class="required">*</span></label>
+                    <input type="text" class="form-control" id="inp-pembuat" placeholder="Contoh: dr. Hendra / PT Kimia Farma" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Periode Retensi <span class="required">*</span></label>
+                    <select class="form-control form-select" id="inp-retensi">
+                        <option>1 tahun</option>
+                        <option>2 tahun</option>
+                        <option selected>5 tahun</option>
+                        <option>10 tahun</option>
+                        <option>Permanen</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Keterangan / Deskripsi singkat -->
+            <div class="form-group">
+                <label class="form-label">Keterangan Singkat</label>
+                <textarea class="form-control" id="inp-ket" placeholder="Tuliskan deskripsi singkat isi dokumen ini..."></textarea>
+            </div>
+
+            <!-- Tombol aksi -->
+            <div class="form-actions">
+                <button class="btn btn-secondary" onclick="resetForm()">
+                    <i class="ti ti-refresh"></i> Reset
+                </button>
+                <button class="btn btn-secondary" onclick="showToast('Preview dokumen akan tampil di sini', 'info')">
+                    <i class="ti ti-eye"></i> Preview
+                </button>
+                <button class="btn btn-primary" onclick="simpanArsip()">
+                    <i class="ti ti-device-floppy"></i> Simpan Arsip
+                </button>
+            </div>
+        </div>
+        <!-- /kolom kiri -->
+
+        <!-- Kolom kanan: Panduan & Info -->
+        <div class="input-sidebar">
+
+            <div class="card card-sm">
+                <div class="section-title" style="font-size:13px">
+                    <i class="ti ti-info-circle" style="color:var(--accent)"></i> Panduan Input
+                </div>
+                <div class="guide-list">
+                    <p>✔ Pastikan file terbaca jelas (tidak buram)</p>
+                    <p>✔ Isi semua field bertanda <span style="color:var(--danger)">*</span></p>
+                    <p>✔ Beri judul arsip yang singkat & jelas</p>
+                    <p>✔ Pilih jenis Masuk atau Keluar dengan benar</p>
+                    <p>✔ Nomor arsip otomatis, jangan diubah manual</p>
+                </div>
+            </div>
+
+            <div class="card card-sm">
+                <div class="section-title" style="font-size:13px">
+                    <i class="ti ti-arrows-exchange" style="color:var(--navy)"></i> Jenis Arsip
+                </div>
+                <div class="guide-list">
+                    <p><span class="badge badge-masuk">Masuk</span> &nbsp;Dokumen yang diterima dari luar (resep, faktur masuk, surat dari instansi)</p>
+                    <p style="margin-top:8px"><span class="badge badge-keluar">Keluar</span> &nbsp;Dokumen yang dikirim keluar (laporan, surat, permintaan)</p>
+                </div>
+            </div>
+
+            <!-- Daftar arsip yang baru disimpan -->
+            <div class="card card-sm">
+                <div class="section-title" style="font-size:13px">
+                    <i class="ti ti-clock" style="color:var(--warn)"></i> Baru Disimpan
+                </div>
+                <div id="arsip-recent-list" class="recent-list"></div>
+            </div>
+
+        </div>
+        <!-- /kolom kanan -->
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/input.js') }}"></script>
+{% endblock %}

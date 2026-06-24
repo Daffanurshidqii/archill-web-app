@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% set active_page = 'search' %}
+
+{% block page_title %}Pencarian{% endblock %}
+
+{% block content %}
+
+<div class="page" id="page-search">
+    <div class="page-header">
+        <div>
+            <div class="page-title">Pencarian & Temu Balik</div>
+            <div class="page-subtitle">Cari dokumen berdasarkan kata kunci, kategori, atau tanggal</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <!-- Kotak pencarian utama -->
+        <div class="search-bar">
+            <div class="search-input-wrap">
+                <i class="ti ti-search"></i>
+                <input type="text" class="search-input" id="search-input"
+                    placeholder="Cari nama, nomor arsip, kategori..."
+                    onkeydown="if(event.key==='Enter') doSearch()" />
+            </div>
+            <button class="btn btn-primary" onclick="doSearch()">
+                <i class="ti ti-search"></i> Cari
+            </button>
+        </div>
+
+        <!-- Filter cepat berdasarkan kategori & jenis -->
+        <div class="filter-row">
+            <div class="filter-chip active" onclick="setFilter(this, 'Semua')">Semua</div>
+            <div class="filter-chip" onclick="setFilter(this, 'Resep')">Resep Dokter</div>
+            <div class="filter-chip" onclick="setFilter(this, 'Faktur')">Faktur</div>
+            <div class="filter-chip" onclick="setFilter(this, 'Laporan')">Laporan</div>
+            <div class="filter-chip" onclick="setFilter(this, 'Stok')">Stok</div>
+            <div class="filter-chip" onclick="setFilter(this, 'masuk')">📥 Masuk</div>
+            <div class="filter-chip" onclick="setFilter(this, 'keluar')">📤 Keluar</div>
+            <div class="filter-chip" onclick="openFilterModal()">
+                <i class="ti ti-adjustments-horizontal" style="font-size:14px"></i> Filter Lanjutan
+            </div>
+        </div>
+
+        <!-- Info jumlah hasil -->
+        <div class="result-count-row">
+            <span id="result-count">Menampilkan arsip terbaru</span>
+        </div>
+
+        <!-- Daftar hasil pencarian (diisi oleh JavaScript) -->
+        <div class="result-list" id="result-list"></div>
+    </div>
+</div>
+
+<!-- Modal Filter Lanjutan -->
+<div class="modal-overlay" id="modal-filter">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">Filter Lanjutan</div>
+            <i class="ti ti-x modal-close" onclick="closeModal('modal-filter')"></i>
+        </div>
+        <div class="modal-body">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Dari Tanggal</label>
+                    <input type="date" class="form-control" id="f-dari" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Sampai Tanggal</label>
+                    <input type="date" class="form-control" id="f-sampai" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Nama Pembuat / Pengirim</label>
+                <input type="text" class="form-control" id="f-pembuat" placeholder="Contoh: dr. Hendra" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Jenis Arsip</label>
+                <select class="form-control form-select" id="f-jenis">
+                    <option value="">— Semua —</option>
+                    <option value="masuk">📥 Arsip Masuk</option>
+                    <option value="keluar">📤 Arsip Keluar</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+             <button class="btn btn-secondary" onclick="resetFilter()"> <i class="ti ti-rotate-2"></i> Reset </button>
+             <div class="modal-footer-actions"> <button class="btn btn-secondary" onclick="closeModal('modal-filter')"> Batal </button>
+
+            <button class="btn btn-primary" onclick="applyFilter()"> Terapkan Filter</button>
+        </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/search.js') }}"></script>
+{% endblock %}

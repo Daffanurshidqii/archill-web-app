@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Archill - {% block page_title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"/>
+</head>
+<body>
+<div id="app-screen">
+<div class="app-layout">
+
+    <!-- ========== TOPBAR (bar atas) ========== -->
+    <header class="topbar">
+        <div class="topbar-logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo"> Archill
+        </div>
+        <div class="topbar-center"></div>
+        <div class="topbar-actions">
+            <div class="topbar-notif" onclick="showToast('3 notifikasi retensi perlu ditinjau', 'warn')">
+                <i class="ti ti-bell"></i>
+                <span class="notif-badge">3</span>
+            </div>
+            <div class="topbar-user" onclick="showUserInfo()">
+                <div class="user-avatar" id="top-avatar">AK</div>
+                <div>
+                    <div class="user-name" id="top-name">Admin</div>
+                    <div class="user-role" id="top-role">Pengguna</div>
+                </div>
+                <i class="ti ti-chevron-down" style="font-size:14px; opacity:.7"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== SIDEBAR (menu kiri) ========== -->
+    <nav class="sidebar">
+        <div class="sidebar-section">Menu Utama</div>
+
+        <a href="{{ url_for('dashboard_page') }}" class="sidebar-item {% if active_page == 'dashboard' %}active{% endif %}">
+            <i class="ti ti-layout-dashboard"></i> Dashboard
+        </a>
+        <a href="{{ url_for('input_page') }}" class="sidebar-item {% if active_page == 'input' %}active{% endif %}">
+            <i class="ti ti-upload"></i> Input Arsip
+        </a>
+        <a href="{{ url_for('search_page') }}" class="sidebar-item {% if active_page == 'search' %}active{% endif %}">
+            <i class="ti ti-search"></i> Pencarian
+        </a>
+
+        <div class="sidebar-section">Manajemen</div>
+
+        <a href="{{ url_for('retention_page') }}" class="sidebar-item {% if active_page == 'retention' %}active{% endif %}">
+            <i class="ti ti-clock"></i> Retensi Arsip
+        </a>
+        <a href="{{ url_for('backup_page') }}" class="sidebar-item {% if active_page == 'backup' %}active{% endif %}">
+            <i class="ti ti-database"></i> Backup & Restore
+        </a>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-logout" onclick="doLogout()">
+            <i class="ti ti-logout"></i> Keluar
+        </div>
+    </nav>
+
+    <!-- ========== KONTEN UTAMA ========== -->
+    <main class="main">
+{% block content %}
+{% endblock %}
+    </main>
+
+</div>
+</div>
+
+<!-- Toast notifikasi global -->
+<div id="toast"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block page_scripts %}{% endblock %}
+</body>
+</html>

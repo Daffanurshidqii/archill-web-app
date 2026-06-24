@@ -1,0 +1,156 @@
+/* ================================================================
+   PAGES.CSS — ArsipKu, Apotek Berkah Jaya
+   ================================================================
+   Style khusus untuk konten masing-masing halaman:
+   - Input Arsip (layout 2 kolom, panduan, daftar terbaru)
+   - Dashboard (grafik tren & distribusi kategori)
+   - Retensi Arsip (daftar item retensi)
+   - Backup & Restore (status backup)
+   Dimuat SETELAH base.css & components.css.
+
+   STRUKTUR FILE INI:
+   1. Halaman Input Arsip
+   2. Halaman Dashboard
+   3. Halaman Retensi
+   4. Halaman Backup
+   5. Responsive
+================================================================ */
+
+
+/* ================================================================
+   1. HALAMAN INPUT ARSIP — LAYOUT KHUSUS
+================================================================ */
+
+/* Layout 2 kolom: form besar di kiri, panduan di kanan */
+.input-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Kolom kanan input arsip */
+.input-sidebar { display: flex; flex-direction: column; gap: 14px; }
+
+/* Panduan pengisian */
+.guide-list { font-size: 12px; color: var(--text-secondary); line-height: 2; }
+
+/* Daftar arsip yang baru disimpan */
+.recent-list {
+  display: flex; flex-direction: column; gap: 5px;
+  font-size: 12px; color: var(--text-secondary);
+}
+.recent-list div {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+.recent-list div:last-child { border-bottom: none; }
+
+
+/* ================================================================
+   2. HALAMAN DASHBOARD — GRAFIK & DISTRIBUSI
+================================================================ */
+.two-col-grid{
+  display:grid;
+  grid-template-columns: 2fr 1fr;
+  gap:20px;
+  margin-bottom:20px;
+}
+
+.mb-20{
+  margin-bottom:20px;
+}
+
+/* Grafik batang horizontal */
+.chart-bars {
+  display: flex; align-items: flex-end; gap: 8px;
+  height: 120px; padding-top: 16px;
+}
+.chart-bar-wrap {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  height: 100%;
+}
+.chart-bar {
+  width: 100%;
+  background: var(--navy);
+  border-radius: 4px 4px 0 0;
+  transition: opacity .15s;
+  min-height: 4px;
+}
+.chart-bar:hover { opacity: .75; cursor: pointer; }
+.chart-label { font-size: 10px; color: var(--text-muted); }
+.chart-val   { font-size: 10px; color: var(--text-secondary); font-weight: 500; }
+
+/* Distribusi kategori */
+.dist-list { display: flex; flex-direction: column; gap: 10px; }
+.dist-item {}
+.dist-label {
+  display: flex; justify-content: space-between;
+  font-size: 12px; margin-bottom: 4px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.dist-label span:last-child { font-weight: 600; color: var(--text-primary); }
+
+
+/* ================================================================
+   3. HALAMAN RETENSI — ITEM LIST
+================================================================ */
+
+.retention-list { display: flex; flex-direction: column; gap: 4px; }
+
+.retention-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: box-shadow .15s;
+}
+.retention-item:hover { box-shadow: var(--shadow-sm); }
+
+/* Ikon status di kiri */
+.retention-status-icon {
+  width: 38px; height: 38px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+
+.retention-info   { flex: 1; min-width: 0; }
+.retention-name   { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.retention-date   { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.retention-progress { width: 120px; flex-shrink: 0; }
+.retention-actions  { display: flex; gap: 6px; flex-shrink: 0; }
+
+
+/* ================================================================
+   4. HALAMAN BACKUP — STATUS
+================================================================ */
+
+.backup-status {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px;
+  background: var(--success-bg);
+  border: 1px solid #BBF7D0;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+}
+.backup-status-icon {
+  width: 44px; height: 44px;
+  background: #16A34A;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: var(--white);
+  flex-shrink: 0;
+}
+
+
+/* ================================================================
+   5. RESPONSIVE — TAMPILAN DI LAYAR KECIL
+================================================================ */
+
+@media (max-width: 900px) {
+  .input-layout { grid-template-columns: 1fr; } /* 1 kolom */
+}

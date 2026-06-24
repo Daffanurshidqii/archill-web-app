@@ -1,0 +1,120 @@
+/* ================================================================
+   LOGIN.CSS — ArsipKu, Apotek Berkah Jaya
+   ================================================================
+   Style khusus untuk halaman login (login.html).
+   Dimuat SETELAH base.css (butuh variabel warna dari base.css).
+================================================================ */
+
+#auth-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  /* Latar belakang gradasi biru */
+  background: linear-gradient(135deg, #0F2C59 0%, #1A3F7A 50%, #2756A8 100%);
+}
+
+/* Kartu putih di tengah layar login */
+.auth-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: var(--shadow-md);
+}
+
+/* Area logo & judul */
+.auth-logo { text-align: center; margin-bottom: 28px; }
+.auth-logo-icon {
+  width: 60px; height: 60px;
+  background: var(--navy);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 28px;
+}
+
+.auth-logo-icon img{
+  width: 75px;
+}
+.auth-logo h1 { font-size: 20px; font-weight: 600; color: var(--text-primary); }
+.auth-logo p  { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+/* Label & input khusus halaman login */
+.auth-card .form-group { margin-bottom: 16px; }
+.auth-card label {
+  display: block;
+  font-size: 12px; font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+.auth-card input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--white);
+  transition: border-color .15s;
+}
+.auth-card input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.auth-forgot { text-align: right; margin-bottom: 20px; }
+.auth-forgot a { font-size: 12px; color: var(--accent); }
+
+/* Tombol Masuk */
+.btn-login {
+  width: 100%;
+  padding: 11px;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 600;
+  transition: background .15s;
+}
+.btn-login:hover { background: var(--navy-mid); }
+
+/* Teks versi di bawah */
+.auth-ver {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 20px;
+}
+
+/* Kotak petunjuk akun demo */
+.auth-hint {
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.7;
+}
+.auth-hint code {
+  background: var(--surface2);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* Pesan error login (username/password salah) */
+.auth-error {
+  display: none; /* Disembunyikan, akan ditampilkan via JS */
+  align-items: center;
+  gap: 8px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 14px;
+}

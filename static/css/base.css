@@ -1,0 +1,91 @@
+/* ================================================================
+   BASE.CSS — ArsipKu, Apotek Berkah Jaya
+   ================================================================
+   Reset dasar + variabel warna & ukuran (tema terang/light).
+   File ini WAJIB dimuat paling pertama di semua halaman karena
+   semua file CSS lain (layout, components, pages, login) memakai
+   variabel ":root" yang didefinisikan di sini.
+
+   CARA MUDAH MENGUBAH TAMPILAN:
+   - Warna utama → ubah di bagian ":root" di bawah ini
+   - Ukuran font → cari "font-size" lalu ubah angkanya
+   - Jarak/padding → cari "padding" atau "margin"
+================================================================ */
+
+
+/* ================================================================
+   1. RESET & PENGATURAN DASAR
+   Menghapus style bawaan browser supaya tampilan konsisten.
+================================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box; /* Ukuran elemen sudah termasuk padding & border */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Supaya tombol dan input mengikuti font halaman */
+button  { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, select, textarea { font-family: inherit; font-size: 14px; }
+a { color: inherit; text-decoration: none; }
+
+/* Scrollbar tipis & bersih */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+
+
+/* ================================================================
+   2. VARIABEL WARNA & UKURAN
+   ⭐ UBAH DI SINI untuk mengganti tema warna aplikasi!
+   Contoh: ganti --navy jadi warna lain untuk ubah warna utama.
+================================================================ */
+
+:root {
+  /* --- Warna Utama --- */
+  --navy:          #0F2C59; /* Warna biru navy (tombol, sidebar aktif, topbar) */
+  --navy-mid:      #1A3F7A; /* Navy sedikit lebih terang (hover tombol) */
+  --navy-light:    #2756A8; /* Navy paling terang */
+  --accent:        #3B82F6; /* Biru cerah (focus input, ikon) */
+  --accent-light:  #EFF6FF; /* Biru sangat muda (background item aktif) */
+
+  /* --- Warna Netral --- */
+  --white:         #FFFFFF;
+  --surface:       #F8FAFC; /* Background halaman utama */
+  --surface2:      #F1F5F9; /* Background sekunder, disabled */
+  --border:        #E2E8F0; /* Garis tepi tipis */
+  --border-strong: #CBD5E1; /* Garis tepi lebih tebal */
+
+  /* --- Warna Teks --- */
+  --text-primary:   #0F172A; /* Teks utama (gelap) */
+  --text-secondary: #475569; /* Teks sekunder (abu-abu gelap) */
+  --text-muted:     #94A3B8; /* Teks samar (abu-abu terang) */
+
+  /* --- Warna Status --- */
+  --success:    #16A34A; /* Hijau — berhasil */
+  --success-bg: #DCFCE7;
+  --warn:       #D97706; /* Kuning — peringatan */
+  --warn-bg:    #FEF3C7;
+  --danger:     #DC2626; /* Merah — error / bahaya */
+  --danger-bg:  #FEE2E2;
+  --info:       #0369A1; /* Biru info */
+  --info-bg:    #E0F2FE;
+
+  /* --- Ukuran Sudut Melengkung --- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* --- Bayangan --- */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+}

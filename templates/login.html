@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Login — Archill</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"/>
+</head>
+<body>
+
+<div id="auth-screen">
+    <div class="auth-card">
+
+        <!-- Logo & Judul -->
+        <div class="auth-logo">
+            <div class="auth-logo-icon"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo"></div>
+            <h1>Archill</h1>
+        </div>
+
+        <!-- Kotak pesan error (muncul kalau username/password salah) -->
+        <div class="auth-error" id="auth-error" style="display:none">
+            <i class="ti ti-alert-circle"></i>
+            <span id="auth-error-msg"></span>
+        </div>
+
+        <!-- Form Login -->
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="login-user" placeholder="Masukkan username" autocomplete="username" />
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-pass" placeholder="Masukkan password" autocomplete="current-password" />
+        </div>
+
+        <div class="auth-forgot"><a href="#">Lupa password?</a></div>
+        <button class="btn-login" onclick="doLogin()">Masuk</button>
+
+        <div class="auth-ver">Archill v1.0</div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

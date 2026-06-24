@@ -1,0 +1,286 @@
+
+    <!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta charset="utf-8" />
+<style>
+    @import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0px;
+  height: 100%;
+}
+/* a blue color as a generic focus style */
+button:focus-visible {
+  outline: 2px solid #4a90e2 !important;
+  outline: -webkit-focus-ring-color auto 5px !important;
+}
+a {
+  text-decoration: none;
+}
+
+    .dashboard {
+  background-color: #ffffff;
+  overflow: hidden;
+  width: 100%;
+  min-width: 1440px;
+  height: 1000px;
+  position: relative;
+}
+
+.dashboard .rectangle {
+  position: absolute;
+  top: 150px;
+  left: 162px;
+  width: 1350px;
+  height: 985px;
+  background-color: #636363;
+}
+
+.dashboard .div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 162px;
+  height: 1024px;
+  background-color: #8a8a8a;
+}
+
+.dashboard .rectangle-2 {
+  position: absolute;
+  width: 100%;
+  height: 55.66%;
+  top: 21.48%;
+  left: 0;
+  background-color: #d9d9d9;
+}
+
+.dashboard .rectangle-3 {
+  position: absolute;
+  width: 100%;
+  height: 43.46%;
+  top: 28.22%;
+  left: 0;
+  background-color: #d9d9d9;
+}
+
+.dashboard .rectangle-4 {
+  position: absolute;
+  width: 67.90%;
+  height: 10.74%;
+  top: 28.22%;
+  left: 16.05%;
+  background-color: #d9d9d9;
+}
+
+.dashboard .rectangle-5 {
+  position: absolute;
+  width: 40.74%;
+  height: 6.45%;
+  top: 30.37%;
+  left: 29.63%;
+  background-color: #ffffff;
+}
+
+.dashboard .rectangle-6 {
+  position: absolute;
+  width: 33.95%;
+  height: 5.37%;
+  top: 28.22%;
+  left: 32.72%;
+  background-color: #ffffff;
+}
+
+.dashboard .rectangle-7 {
+  position: absolute;
+  width: 35.80%;
+  height: 55.76%;
+  top: 21.48%;
+  left: 31.48%;
+  background-color: #d9d9d9;
+}
+
+.dashboard .rectangle-8 {
+  position: absolute;
+  width: 100%;
+  height: 14.65%;
+  top: 0;
+  left: 0;
+  background-color: #d9d9d9;
+}
+
+.dashboard .rectangle-9 {
+  position: absolute;
+  width: 35.80%;
+  height: 55.76%;
+  top: 21.48%;
+  left: 31.48%;
+  background-color: #63636333;
+}
+
+.dashboard .rectangle-10 {
+  position: absolute;
+  width: 4.17%;
+  height: 6.00%;
+  top: 22.00%;
+  left: 3.47%;
+  background-color: #ffffff;
+  border-radius: 30px;
+}
+
+.dashboard .rectangle-11 {
+  position: absolute;
+  width: 4.17%;
+  height: 6.00%;
+  top: 32.00%;
+  left: 3.54%;
+  background-color: #ffffff;
+  border-radius: 30px;
+}
+
+.dashboard .rectangle-12 {
+  position: absolute;
+  width: 4.17%;
+  height: 6.00%;
+  top: 62.00%;
+  left: 3.47%;
+  background-color: #ffffff;
+  border-radius: 30px;
+}
+
+.dashboard .rectangle-13 {
+  position: absolute;
+  width: 4.17%;
+  height: 6.00%;
+  top: 72.00%;
+  left: 3.47%;
+  background-color: #ffffff;
+  border-radius: 29px;
+}
+
+.dashboard .rectangle-14 {
+  position: absolute;
+  width: 4.17%;
+  height: 6.00%;
+  top: 42.00%;
+  left: 3.54%;
+  background-color: #ffffff;
+  border-radius: 30px;
+}
+
+.dashboard .rectangle-15 {
+  position: absolute;
+  width: 4.17%;
+  height: 6.00%;
+  top: 52.00%;
+  left: 3.54%;
+  background-color: #ffffff;
+  border-radius: 30px;
+}
+
+.dashboard .rectangle-16 {
+  position: absolute;
+  top: 0;
+  left: 162px;
+  width: 1278px;
+  height: 150px;
+  background-color: #b0b0b099;
+}
+
+.dashboard .rectangle-17 {
+  position: absolute;
+  top: 860px;
+  left: 0;
+  width: 162px;
+  height: 164px;
+  background-color: #d9d9d9;
+}
+
+.dashboard .material-symbols {
+  position: absolute;
+  top: 230px;
+  left: 60px;
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1;
+}
+
+.dashboard .img {
+  position: absolute;
+  top: 330px;
+  left: 61px;
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1;
+}
+
+.dashboard .material-symbols-2 {
+  position: absolute;
+  top: 430px;
+  left: 60px;
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1;
+}
+
+.dashboard .fluent-people {
+  position: absolute;
+  top: 730px;
+  left: 60px;
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1;
+}
+
+.dashboard .material-symbols-3 {
+  position: absolute;
+  top: 630px;
+  left: 60px;
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1;
+}
+
+.dashboard .proicons-clock {
+  position: absolute;
+  top: 530px;
+  left: 61px;
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1;
+}
+
+</style>
+</head>
+<body>
+<div class="dashboard" ><div class="rectangle" ></div>
+<div class="div" ><div class="rectangle-2" ></div>
+<div class="rectangle-3" ></div>
+<div class="rectangle-4" ></div>
+<div class="rectangle-5" ></div>
+<div class="rectangle-6" ></div>
+<div class="rectangle-7" ></div></div>
+<div class="div" ><div class="rectangle-2" ></div>
+<div class="rectangle-8" ></div>
+<div class="rectangle-9" ></div></div>
+<div class="rectangle-10" ></div>
+<div class="rectangle-11" ></div>
+<div class="rectangle-12" ></div>
+<div class="rectangle-13" ></div>
+<div class="rectangle-14" ></div>
+<div class="rectangle-15" ></div>
+<div class="rectangle-16" ></div>
+<div class="rectangle-17" ></div>
+<img class="material-symbols" src="img/material-symbols-light-dashboard-outline-rounded.svg" />
+<img class="img" src="img/material-symbols-light-upload-rounded.svg" />
+<img class="material-symbols-2" src="img/material-symbols-light-search-rounded.svg" />
+<img class="fluent-people" src="img/fluent-people-48-regular.svg" />
+<img class="material-symbols-3" src="img/material-symbols-light-database-outline.svg" />
+<img class="proicons-clock" src="img/proicons-clock.svg" /></div>
+</body>
+</html>
