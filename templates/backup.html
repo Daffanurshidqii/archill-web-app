@@ -34,16 +34,13 @@
                 <label class="form-label">Jadwal Backup</label>
                 <select class="form-control form-select">
                     <option selected>Setiap hari pukul 23.00 WIB</option>
-                    <option>Setiap hari pukul 02.00 WIB</option>
                     <option>Setiap minggu (Minggu malam)</option>
                 </select>
             </div>
             <div class="form-group">
                 <label class="form-label">Tujuan Penyimpanan</label>
                 <select class="form-control form-select">
-                    <option selected>Google Drive (terhubung)</option>
                     <option>Local Server</option>
-                    <option>External Storage</option>
                 </select>
             </div>
             <div class="form-group">
@@ -61,27 +58,29 @@
 
         <div class="card">
             <div class="section-title">Restore Data</div>
+
             <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px; line-height:1.6">
-                Pilih titik backup yang ingin dipulihkan. Proses restore untuk data &lt;5 GB membutuhkan waktu &lt;10 menit.
+                Fitur restore digunakan untuk memulihkan data dari backup yang telah dibuat sebelumnya.
             </p>
-            <div class="warn-box">
-                <i class="ti ti-alert-triangle"></i>
-                <strong>Perhatian:</strong> Restore akan menimpa data saat ini. Pastikan sudah ada backup terbaru.
+
+            <div class="coming-soon-box">
+                <i class="ti ti-clock-hour-4"></i>
+                <div>
+                    <strong>Fitur Segera Hadir</strong>
+                    <div>
+                        Restore data sedang dalam tahap pengembangan dan belum dapat digunakan pada versi ini.
+                    </div>
+                </div>
             </div>
-            <div class="form-group" style="margin-top:16px">
-                <label class="form-label">Pilih Titik Restore</label>
-                <select class="form-control form-select">
-                    <option>21 Mei 2026, 23.00 — 847 MB</option>
-                    <option>20 Mei 2026, 23.00 — 843 MB</option>
-                    <option>19 Mei 2026, 23.00 — 838 MB</option>
-                </select>
-            </div>
-            <button class="btn btn-danger" onclick="showToast('Fitur restore memerlukan konfirmasi lebih lanjut', 'warn')">
-                <i class="ti ti-restore"></i> Mulai Restore
+
+            <button
+                class="btn btn-secondary"
+                style="margin-top:16px"
+                onclick="showToast('Fitur restore akan tersedia pada versi berikutnya', 'info')">
+                <i class="ti ti-clock-hour-4"></i>
+                Segera Hadir
             </button>
         </div>
-    </div>
-
     <!-- Riwayat backup -->
     <div class="card">
         <div class="section-title">Riwayat Backup</div>

@@ -19,6 +19,9 @@ import os
 import sqlite3
 from datetime import datetime, date
 from functools import wraps
+import zipfile
+import shutil
+from pathlib import Path
 
 from flask import (
     Flask, render_template, request, redirect, url_for,
@@ -658,50 +661,122 @@ def api_musnahkan(arsip_id):
 @app.route('/api/backup/riwayat')
 @login_required
 def api_backup_riwayat():
-    conn = get_db()
-    rows = conn.execute(
-        'SELECT * FROM backup_log ORDER BY id DESC LIMIT 20'
-    ).fetchall()
-    conn.close()
-    return jsonify({'data': [dict(r) for r in rows]})
 
+    conn = get_db()
+
+    rows = conn.execute("""
+        SELECT *
+        FROM backup_log
+        ORDER BY id DESC
+        LIMIT 20
+    """).fetchall()
+
+    conn.close()
+
+    return jsonify({
+        'data': [dict(r) for r in rows]
+    })
 
 @app.route('/api/backup/manual', methods=['POST'])
 @login_required
 def api_backup_manual():
-    """
-    Lakukan backup manual.
-    Implementasi nyata: copy folder static/uploads + dump archill.db ke tujuan
-    (Google Drive API, folder eksternal, dll). Di sini disederhanakan jadi
-    mencatat entri backup baru + estimasi ukuran folder.
-    """
-    total_bytes = 0
-    for f in os.listdir(UPLOAD_FOLDER):
-        path = os.path.join(UPLOAD_FOLDER, f)
-        if os.path.isfile(path):
-            total_bytes += os.path.getsize(path)
-    if os.path.exists(DB_PATH):
-        total_bytes += os.path.getsize(DB_PATH)
 
-    ukuran_mb = total_bytes / (1024 * 1024)
-    ukuran_str = f'{ukuran_mb:.1f} MB' if ukuran_mb >= 1 else f'{total_bytes / 1024:.1f} KB'
+    os.makedirs('backups', exist_ok=True)
 
-    waktu = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
 
-    conn = get_db()
-    conn.execute('''
-        INSERT INTO backup_log (tipe, ukuran, tujuan, status, waktu)
-        VALUES ('Manual', ?, 'Local Server', 'Berhasil', ?)
-    ''', (ukuran_str, waktu))
-    conn.commit()
-    conn.close()
+    nama_zip = f'backup_{timestamp}.zip'
+    path_zip = os.path.join('backups', nama_zip)
 
-    return jsonify({'success': True, 'ukuran': ukuran_str, 'waktu': waktu})
+    try:
 
+        with zipfile.ZipFile(path_zip, 'w', zipfile.ZIP_DEFLATED) as zipf:
+
+            # Backup database
+            if os.path.exists(DB_PATH):
+                zipf.write(DB_PATH, arcname='archill.db')
+
+            # Backup folder uploads
+            if os.path.exists(UPLOAD_FOLDER):
+
+                for root, dirs, files in os.walk(UPLOAD_FOLDER):
+
+                    for file in files:
+
+                        file_path = os.path.join(root, file)
+
+                        arcname = os.path.relpath(
+                            file_path,
+                            start=os.path.dirname(UPLOAD_FOLDER)
+                        )
+
+                        zipf.write(file_path, arcname=arcname)
+
+        ukuran_bytes = os.path.getsize(path_zip)
+
+        ukuran_mb = ukuran_bytes / (1024 * 1024)
+
+        ukuran_str = (
+            f'{ukuran_mb:.1f} MB'
+            if ukuran_mb >= 1
+            else f'{ukuran_bytes / 1024:.1f} KB'
+        )
+
+        waktu = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+        conn = get_db()
+
+        conn.execute('''
+            INSERT INTO backup_log
+            (tipe, ukuran, tujuan, status, waktu)
+            VALUES (?, ?, ?, ?, ?)
+        ''', (
+            'Manual',
+            ukuran_str,
+            path_zip,
+            'Berhasil',
+            waktu
+        ))
+
+        conn.commit()
+        conn.close()
+
+        return jsonify({
+            'success': True,
+            'ukuran': ukuran_str,
+            'waktu': waktu,
+            'file': nama_zip
+        })
+
+    except Exception as e:
+
+        conn = get_db()
+
+        conn.execute('''
+            INSERT INTO backup_log
+            (tipe, ukuran, tujuan, status, waktu)
+            VALUES (?, ?, ?, ?, ?)
+        ''', (
+            'Manual',
+            '-',
+            'Local Server',
+            'Gagal',
+            datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        ))
+
+        conn.commit()
+        conn.close()
+
+        return jsonify({
+            'success': False,
+            'message': str(e)
+        }), 500
 
 # ================================================================
 # 12. JALANKAN APLIKASI
 # ================================================================
+
+print(app.url_map)
 
 if __name__ == '__main__':
     init_db()
