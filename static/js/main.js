@@ -100,19 +100,19 @@ function showToast(pesan, tipe) {
 
 function openModal(id) {
   const el = document.getElementById(id);
-  if (el) el.classList.add('open');
+  if (el) el.classList.add('show');
 }
 
 function closeModal(id) {
   const el = document.getElementById(id);
-  if (el) el.classList.remove('open');
+  if (el) el.classList.remove('show');
 }
 
 // Klik di luar area modal (latar gelap) → tutup modal
 document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
   overlay.addEventListener('click', function (event) {
     if (event.target === overlay) {
-      overlay.classList.remove('open');
+      overlay.classList.remove('show');
     }
   });
 });

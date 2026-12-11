@@ -177,7 +177,98 @@
 
 
 /* ================================================================
-   5. RESPONSIVE — TAMPILAN DI LAYAR KECIL
+   5. RESTORE DATA — UI
+================================================================ */
+
+.restore-success-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--success-bg);
+  border: 1px solid #86EFAC;
+  border-left: 4px solid var(--success);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  animation: slideDown .3s ease;
+}
+
+.restore-success-icon {
+  width: 40px; height: 40px;
+  background: var(--success);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: var(--white);
+  flex-shrink: 0;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.restore-info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.restore-info-row i {
+  font-size: 15px;
+  color: var(--accent);
+  width: 18px;
+  flex-shrink: 0;
+}
+
+.restore-info-row span:nth-child(2) {
+  flex: 1;
+}
+
+.restore-info-val {
+  font-weight: 600;
+  color: var(--text-primary) !important;
+  flex: none !important;
+}
+
+.restore-warn-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--danger-bg);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--danger);
+  line-height: 1.6;
+}
+
+.restore-warn-box i {
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.restore-warn-box strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* ================================================================
+   6. RESPONSIVE — TAMPILAN DI LAYAR KECIL
 ================================================================ */
 
 @media (max-width: 900px) {

@@ -773,7 +773,136 @@ def api_backup_manual():
         }), 500
 
 # ================================================================
-# 12. JALANKAN APLIKASI
+# 12. ROUTES — RESTORE
+# ================================================================
+
+BACKUP_DIR = os.path.join(BASE_DIR, 'backups')
+
+@app.route('/api/backup/daftar-file')
+@login_required
+def api_backup_daftar_file():
+    """Ambil daftar file ZIP yang tersedia di folder backups."""
+    os.makedirs(BACKUP_DIR, exist_ok=True)
+
+    hasil = []
+    for nama in sorted(os.listdir(BACKUP_DIR), reverse=True):
+        if not nama.endswith('.zip'):
+            continue
+        path = os.path.join(BACKUP_DIR, nama)
+        ukuran_bytes = os.path.getsize(path)
+        ukuran_mb = ukuran_bytes / (1024 * 1024)
+        ukuran_str = (
+            f'{ukuran_mb:.1f} MB' if ukuran_mb >= 1
+            else f'{ukuran_bytes / 1024:.1f} KB'
+        )
+
+        # Baca isi ZIP untuk info jumlah file
+        try:
+            with zipfile.ZipFile(path, 'r') as z:
+                isi = z.namelist()
+                ada_db = 'archill.db' in isi
+                jumlah_file_upload = len([f for f in isi if f.startswith('uploads/')])
+        except Exception:
+            ada_db = False
+            jumlah_file_upload = 0
+
+        # Parse timestamp dari nama file: backup_YYYYMMDD_HHMMSS.zip
+        try:
+            bagian = nama.replace('backup_', '').replace('.zip', '')
+            tgl_str, jam_str = bagian.split('_')
+            waktu_obj = datetime.strptime(f'{tgl_str} {jam_str}', '%Y%m%d %H%M%S')
+            waktu_tampil = waktu_obj.strftime('%Y-%m-%d %H:%M:%S')
+        except Exception:
+            waktu_tampil = '—'
+
+        hasil.append({
+            'nama': nama,
+            'ukuran': ukuran_str,
+            'waktu': waktu_tampil,
+            'ada_db': ada_db,
+            'jumlah_file_upload': jumlah_file_upload,
+        })
+
+    return jsonify({'data': hasil})
+
+
+@app.route('/api/backup/restore', methods=['POST'])
+@login_required
+def api_backup_restore():
+    """
+    Restore data dari file ZIP backup yang dipilih.
+    Proses:
+      1. Validasi ZIP ada di folder backups
+      2. Ekstrak archill.db → ganti DB aktif
+      3. Ekstrak folder uploads/ → ganti isi folder uploads
+      4. Catat ke log_aktivitas (menggunakan DB yang baru saja direstore)
+    """
+    data = request.get_json(silent=True) or {}
+    nama_file = (data.get('nama_file') or '').strip()
+
+    if not nama_file or not nama_file.endswith('.zip'):
+        return jsonify({'error': 'Nama file backup tidak valid'}), 400
+
+    # Pastikan nama file tidak mengandung path traversal
+    nama_file = os.path.basename(nama_file)
+    path_zip = os.path.join(BACKUP_DIR, nama_file)
+
+    if not os.path.exists(path_zip):
+        return jsonify({'error': f'File backup "{nama_file}" tidak ditemukan'}), 404
+
+    try:
+        with zipfile.ZipFile(path_zip, 'r') as z:
+            isi = z.namelist()
+
+            # --- 1. Restore database ---
+            if 'archill.db' in isi:
+                # Buat backup DB saat ini sebelum ditimpa
+                db_backup_sementara = DB_PATH + '.sebelum_restore'
+                if os.path.exists(DB_PATH):
+                    shutil.copy2(DB_PATH, db_backup_sementara)
+                z.extract('archill.db', path=BASE_DIR)
+            else:
+                return jsonify({'error': 'File backup tidak mengandung database (archill.db)'}), 400
+
+            # --- 2. Restore file uploads ---
+            file_upload_di_zip = [f for f in isi if f.startswith('uploads/') and not f.endswith('/')]
+            if file_upload_di_zip:
+                # Kosongkan folder uploads saat ini dulu
+                if os.path.exists(UPLOAD_FOLDER):
+                    shutil.rmtree(UPLOAD_FOLDER)
+                os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+                for nama_entry in file_upload_di_zip:
+                    # Ekstrak ke static/ sehingga uploads/xxx.pdf → static/uploads/xxx.pdf
+                    z.extract(nama_entry, path=os.path.join(BASE_DIR, 'static'))
+
+        # --- 3. Catat log di DB yang baru saja direstore ---
+        catat_log('restore', f'restore dari {nama_file}')
+
+        # Hapus backup sementara kalau ada
+        db_backup_tmp = DB_PATH + '.sebelum_restore'
+        if os.path.exists(db_backup_tmp):
+            os.remove(db_backup_tmp)
+
+        return jsonify({
+            'success': True,
+            'pesan': f'Data berhasil dipulihkan dari {nama_file}',
+            'jumlah_file': len(file_upload_di_zip),
+        })
+
+    except zipfile.BadZipFile:
+        return jsonify({'error': 'File ZIP rusak atau tidak valid'}), 400
+    except Exception as e:
+        # Coba pulihkan DB lama kalau restore gagal di tengah jalan
+        db_backup_tmp = DB_PATH + '.sebelum_restore'
+        if os.path.exists(db_backup_tmp):
+            shutil.copy2(db_backup_tmp, DB_PATH)
+            os.remove(db_backup_tmp)
+        return jsonify({'error': f'Restore gagal: {str(e)}'}), 500
+
+
+# ================================================================
+# 13. JALANKAN APLIKASI
 # ================================================================
 
 print(app.url_map)

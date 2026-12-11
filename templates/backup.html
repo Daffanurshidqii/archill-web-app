@@ -14,6 +14,23 @@
         </div>
     </div>
 
+    <!-- Banner sukses restore (muncul hanya jika ada ?restored=1 di URL) -->
+    <div id="banner-restore" style="display:none"
+         class="restore-success-banner">
+        <div class="restore-success-icon"><i class="ti ti-circle-check"></i></div>
+        <div style="flex:1">
+            <div style="font-size:14px; font-weight:700; color:var(--success)">
+                ✅ Restore Berhasil!
+            </div>
+            <div id="banner-restore-detail"
+                 style="font-size:12px; color:var(--text-secondary); margin-top:3px; line-height:1.6">
+            </div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="tutupBannerRestore()">
+            <i class="ti ti-x"></i> Tutup
+        </button>
+    </div>
+
     <!-- Status backup terakhir -->
     <div class="backup-status">
         <div class="backup-status-icon"><i class="ti ti-circle-check"></i></div>
@@ -59,28 +76,61 @@
         <div class="card">
             <div class="section-title">Restore Data</div>
 
-            <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px; line-height:1.6">
-                Fitur restore digunakan untuk memulihkan data dari backup yang telah dibuat sebelumnya.
+            <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px; line-height:1.6">
+                Pilih file backup untuk memulihkan database dan seluruh file arsip ke kondisi saat backup dibuat.
             </p>
 
-            <div class="coming-soon-box">
-                <i class="ti ti-clock-hour-4"></i>
-                <div>
-                    <strong>Fitur Segera Hadir</strong>
+            <!-- Dropdown pilih file backup -->
+            <div class="form-group">
+                <label class="form-label">Pilih File Backup</label>
+                <select class="form-control form-select" id="restore-select" onchange="onPilihBackup()">
+                    <option value="">— Memuat daftar backup... —</option>
+                </select>
+            </div>
+
+            <!-- Info backup yang dipilih -->
+            <div id="restore-info" style="display:none">
+                <div class="restore-info-box">
+                    <div class="restore-info-row">
+                        <i class="ti ti-database"></i>
+                        <span>Database</span>
+                        <span id="ri-db" class="restore-info-val">—</span>
+                    </div>
+                    <div class="restore-info-row">
+                        <i class="ti ti-files"></i>
+                        <span>File Arsip</span>
+                        <span id="ri-files" class="restore-info-val">—</span>
+                    </div>
+                    <div class="restore-info-row">
+                        <i class="ti ti-clock"></i>
+                        <span>Waktu Backup</span>
+                        <span id="ri-waktu" class="restore-info-val">—</span>
+                    </div>
+                    <div class="restore-info-row">
+                        <i class="ti ti-weight"></i>
+                        <span>Ukuran</span>
+                        <span id="ri-ukuran" class="restore-info-val">—</span>
+                    </div>
+                </div>
+
+                <!-- Peringatan -->
+                <div class="restore-warn-box">
+                    <i class="ti ti-alert-triangle"></i>
                     <div>
-                        Restore data sedang dalam tahap pengembangan dan belum dapat digunakan pada versi ini.
+                        <strong>Perhatian!</strong>
+                        Data saat ini (arsip & file) akan <strong>ditimpa permanen</strong> oleh data dari backup ini.
+                        Pastikan Anda sudah melakukan backup terbaru sebelum restore.
                     </div>
                 </div>
             </div>
 
-            <button
-                class="btn btn-secondary"
-                style="margin-top:16px"
-                onclick="showToast('Fitur restore akan tersedia pada versi berikutnya', 'info')">
-                <i class="ti ti-clock-hour-4"></i>
-                Segera Hadir
+            <button class="btn btn-primary" id="btn-restore" style="margin-top:14px; width:100%; display:none"
+                onclick="bukaModalRestore()">
+                <i class="ti ti-history"></i> Restore Sekarang
             </button>
         </div>
+    </div><!-- /two-col-grid -->
+
     <!-- Riwayat backup -->
     <div class="card">
         <div class="section-title">Riwayat Backup</div>
@@ -91,6 +141,33 @@
                 </thead>
                 <tbody id="backup-history-body"></tbody>
             </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Konfirmasi Restore -->
+<div class="modal-overlay" id="modal-restore">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">Konfirmasi Restore</div>
+            <i class="ti ti-x modal-close" onclick="closeModal('modal-restore')"></i>
+        </div>
+        <div class="modal-body">
+            <p style="font-size:13px; color:var(--text-secondary); line-height:1.7">
+                Anda akan merestore data dari file:<br>
+                <strong id="modal-restore-nama" style="color:var(--text-primary); font-family:monospace">—</strong>
+            </p>
+            <p style="font-size:13px; color:var(--danger); margin-top:12px; font-weight:500">
+                ⚠ Semua data arsip dan file yang ada saat ini akan ditimpa. Tindakan ini tidak dapat dibatalkan.
+            </p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeModal('modal-restore')">Batal</button>
+            <div class="modal-footer-actions">
+                <button class="btn btn-danger" id="btn-konfirmasi-restore" onclick="eksekusiRestore()">
+                    <i class="ti ti-history"></i> Ya, Restore Sekarang
+                </button>
+            </div>
         </div>
     </div>
 </div>
